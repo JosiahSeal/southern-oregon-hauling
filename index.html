@@ -70,20 +70,23 @@ h2{font-size:clamp(3.1rem,14.4vw,7rem)}
 .hero .lede{margin-top:1.05rem;font-weight:700;line-height:1.35;max-width:32ch}
 .hero__cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
 .lite .hero .hero__cta{display:none}
-.rig{position:relative;width:min(98vw,61svh);margin:auto auto 0;padding-bottom:calc(var(--floor)*.42)}
+.rig{position:relative;width:min(84vw,56svh);margin:auto auto 0 max(1vw,calc(50vw - 40svh));--go:-262%;padding-bottom:calc(var(--floor)*.42)}
 .rig__in{position:relative}
 .rig::after{content:"";position:absolute;z-index:-1;left:2%;right:9%;bottom:calc(var(--floor)*.42 - 2.2%);height:7%;border-radius:50%;
   background:radial-gradient(closest-side,rgba(20,21,15,.62),rgba(20,21,15,0))}
 .rig{z-index:0}
 .rig img{width:100%}
 .rig .rim{position:absolute;width:9.4524%}
+.tow{position:absolute;z-index:1;left:97.074%;top:20.666%;width:157.044%}
+.tow::after{content:"";position:absolute;z-index:-1;left:4%;right:3%;bottom:-3%;height:11%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,21,15,.6),rgba(20,21,15,0))}
 @media (prefers-reduced-motion:no-preference){
   html.ready{scroll-behavior:smooth}
-  .js .rig{animation:pull 1.7s cubic-bezier(.16,.74,.24,1) both}
-  .js .rig .rim{animation:turn 1.7s cubic-bezier(.16,.74,.24,1) both}
+  .js .rig{animation:pull 2.6s cubic-bezier(.2,.55,.25,1) both}
+  .js .rig .rim{animation:turn 2.6s cubic-bezier(.2,.55,.25,1) both}
+  .js .tow .rim{--spin:-1440deg}
 }
-@keyframes pull{from{transform:translate(-104vw,0)}to{transform:none}}
-@keyframes turn{from{transform:rotate(-620deg)}to{transform:none}}
+@keyframes pull{from{transform:translate(var(--go),0)}to{transform:none}}
+@keyframes turn{from{transform:rotate(var(--spin,-1700deg))}to{transform:none}}
 .stars{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .8rem;padding:1.4rem var(--gut) 0;text-decoration:none}
 .stars b{font:italic 900 3.4rem/.8 var(--disp);letter-spacing:-.03em}
 .sig{--w:100vw;padding:clamp(3rem,11vw,6rem) 0 clamp(3rem,10vw,6rem);overflow:hidden}
@@ -211,11 +214,11 @@ footer p{padding:0 var(--gut);line-height:1.9}
 @media (min-width:900px){
   :root{--gut:max(4vw,calc((100vw - 84rem)/2))}
   .hero{--floor:7.5rem}
-  .hero h1{font-size:min(17.6vw,36svh)}
+  .hero h1{font-size:min(17.6vw,36svh,16rem)}
   .hero h1 span{display:inline}
-  .hero__in{position:relative;z-index:0;max-width:none}
+  .hero__in{position:relative;z-index:1;max-width:none}
   .hero .lede{max-width:24ch}
-  .rig{position:absolute;right:3vw;bottom:0;width:min(54vw,92svh,48rem)}
+  .rig{position:absolute;right:8vw;bottom:0;width:min(47vw,84svh);margin:0;--go:-345%}
   .stars{padding-top:0;margin-top:-4.6rem;position:relative;z-index:2}
   .sig{--w:min(50vw,calc((100svh - var(--head) - 3rem)/1.143),44rem);display:grid;grid-template-columns:var(--w) minmax(0,1fr);column-gap:clamp(2rem,5vw,5rem);
     grid-template-rows:1fr auto auto 1fr;align-items:start;padding-right:var(--gut);padding-top:8rem;padding-bottom:1rem}
@@ -259,6 +262,7 @@ footer p{padding:0 var(--gut);line-height:1.9}
   .close__tel span{display:inline}
   .close__tel{font-size:min(17.4vw,17rem)}
 }
+@media (min-width:1200px){.rig{right:17vw;width:min(49vw,84svh,56rem)}}
 .js .rv{opacity:0;transform:translate(0,22px)}
 .js .rv.in{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .7s var(--ease)}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
@@ -290,6 +294,11 @@ footer p{padding:0 var(--gut);line-height:1.9}
       </picture>
       <img class="rim" src="img/rim-a.webp" alt="" width="126" height="126" style="left:24.7562%;top:78.9897%">
       <img class="rim" src="img/rim-b.webp" alt="" width="126" height="126" style="left:45.4614%;top:79.2193%">
+      <div class="tow">
+        <img src="img/truck.webp" alt="Our white pickup pulling the trailer" width="1163" height="385" fetchpriority="high" decoding="async">
+        <img class="rim" src="img/truck-rim.webp" alt="" width="102" height="102" style="left:13.371%;top:67.532%;width:8.77%">
+        <img class="rim" src="img/truck-rim.webp" alt="" width="102" height="102" style="left:80.131%;top:65.487%;width:9.3%">
+      </div>
     </div></div>
   </section>
   <a class="stars" href="#reviews"><b>4.9</b> <span>on Google from 49 reviews</span></a>
